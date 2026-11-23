@@ -1,6 +1,14 @@
 name: sky-take-out-practice
 
 services:
+  frontend:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:80:80"
+    volumes:
+      - ../course-projects/sky-take-out/nginx-1.20.2/html/sky:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
   mysql:
     image: mysql:8.4
     ports:
