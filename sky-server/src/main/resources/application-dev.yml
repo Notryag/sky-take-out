@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: ${SKY_DB_USER:sky}
     password: ${SKY_DB_PASSWORD:sky_dev_password}
+  redis:
+    host: localhost
+    port: ${SKY_REDIS_PORT:16379}
+    password: "${SKY_REDIS_PASSWORD:123456}"
+    database: 10
