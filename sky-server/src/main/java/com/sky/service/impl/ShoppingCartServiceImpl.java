@@ -59,7 +59,9 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
 
     @Override
     public List<ShoppingCart> showShoppingCart() {
-        throw new UnsupportedOperationException("查看购物车待实现");
+        return shoppingCartMapper.list(ShoppingCart.builder()
+                .userId(BaseContext.getCurrentId())
+                .build());
     }
 
     @Override
@@ -69,6 +71,6 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
 
     @Override
     public void cleanShoppingCart() {
-        throw new UnsupportedOperationException("清空购物车待实现");
+        shoppingCartMapper.deleteByUserId(BaseContext.getCurrentId());
     }
 }
