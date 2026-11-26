@@ -36,4 +36,8 @@
         </where>
         order by order_time desc
     </select>
+    <select id="getByStatusAndOrderTime" resultType="com.sky.entity.Orders">
+        select *
+        from orders where status=#{status} and order_time&lt;#{orderTime};
+    </select>
 </mapper>
