@@ -10,6 +10,7 @@ import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface SetmealMapper {
@@ -62,4 +63,5 @@ public interface SetmealMapper {
      */
     List<DishItemVO> getDishItemBySetmealId(Long id);
 
+    Integer countByMap(Map map);
 }
